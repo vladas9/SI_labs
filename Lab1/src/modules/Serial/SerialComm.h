@@ -6,7 +6,8 @@
 #ifndef SERIAL_COMM_H
 #define SERIAL_COMM_H
 
-#include <Arduino.h>
+#include <stdint.h>
+#include <stdarg.h>
 
 // Maximum command buffer size
 #define MAX_COMMAND_LENGTH 64

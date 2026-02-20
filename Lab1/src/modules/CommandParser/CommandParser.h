@@ -6,8 +6,6 @@
 #ifndef COMMAND_PARSER_H
 #define COMMAND_PARSER_H
 
-#include <Arduino.h>
-
 // Forward declarations
 class Led;
 class SerialComm;
