@@ -7,7 +7,6 @@
 #define SERIAL_COMM_H
 
 #include <stdint.h>
-#include <stdarg.h>
 
 // Maximum command buffer size
 #define MAX_COMMAND_LENGTH 64
@@ -41,28 +40,6 @@ public:
     void begin();
 
     /**
-     * @brief Print string to serial
-     *
-     * @param text Text to print
-     */
-    void print(const char *text);
-
-    /**
-     * @brief Print string with newline to serial
-     *
-     * @param text Text to print
-     */
-    void println(const char *text);
-
-    /**
-     * @brief Print formatted string to serial (printf-style)
-     *
-     * @param format Format string
-     * @param ... Variable arguments
-     */
-    void printf(const char *format, ...);
-
-    /**
      * @brief Check if data is available to read
      *
      * @return true if data available, false otherwise
@@ -93,20 +70,6 @@ public:
      * @brief Clear command buffer and reset state
      */
     void clearCommand();
-
-    /**
-     * @brief Print welcome message
-     *
-     * @param message Welcome message to display
-     */
-    void printWelcome(const char *message);
-
-    /**
-     * @brief Print command prompt
-     *
-     * @param prompt Prompt string to display
-     */
-    void printPrompt(const char *prompt);
 };
 
 #endif // SERIAL_COMM_H

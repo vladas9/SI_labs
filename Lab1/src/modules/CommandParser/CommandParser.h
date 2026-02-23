@@ -8,7 +8,6 @@
 
 // Forward declarations
 class Led;
-class SerialComm;
 
 /**
  * @brief Command Parser Class
@@ -19,8 +18,7 @@ class SerialComm;
 class CommandParser
 {
 private:
-    Led *ledPtr;           // Pointer to LED controller
-    SerialComm *serialPtr; // Pointer to Serial communication
+    Led *ledPtr; // Pointer to LED controller
 
     /**
      * @brief Convert string to lowercase
@@ -51,9 +49,8 @@ public:
      * @brief Construct a new CommandParser object
      *
      * @param led Pointer to LED controller
-     * @param serial Pointer to Serial communication
      */
-    CommandParser(Led *led, SerialComm *serial);
+    CommandParser(Led *led);
 
     /**
      * @brief Parse and execute command

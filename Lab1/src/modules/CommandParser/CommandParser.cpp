@@ -5,12 +5,12 @@
 
 #include "CommandParser.h"
 #include "../Led/Led.h"
-#include "../Serial/SerialComm.h"
+#include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 
-CommandParser::CommandParser(Led *led, SerialComm *serial)
-    : ledPtr(led), serialPtr(serial)
+CommandParser::CommandParser(Led *led)
+    : ledPtr(led)
 {
 }
 
@@ -102,35 +102,35 @@ bool CommandParser::parseCommand(const char *command)
 void CommandParser::executeLedOn()
 {
     ledPtr->turnOn();
-    serialPtr->println("[OK] LED turned ON");
+    printf("[OK] LED turned ON\n");
 }
 
 void CommandParser::executeLedOff()
 {
     ledPtr->turnOff();
-    serialPtr->println("[OK] LED turned OFF");
+    printf("[OK] LED turned OFF\n");
 }
 
 void CommandParser::executeHelp()
 {
-    serialPtr->println("");
-    serialPtr->println("Available Commands:");
-    serialPtr->println("------------------");
-    serialPtr->println("  led on    - Turn LED ON");
-    serialPtr->println("  led off   - Turn LED OFF");
-    serialPtr->println("  status    - Show current LED status");
-    serialPtr->println("  help      - Show this help message");
-    serialPtr->println("");
+    printf("\n");
+    printf("Available Commands:\n");
+    printf("------------------\n");
+    printf("  led on    - Turn LED ON\n");
+    printf("  led off   - Turn LED OFF\n");
+    printf("  status    - Show current LED status\n");
+    printf("  help      - Show this help message\n");
+    printf("\n");
 }
 
 void CommandParser::executeStatus()
 {
-    serialPtr->printf("[INFO] LED Status: %s\n",
-                      ledPtr->getState() ? "ON" : "OFF");
+    printf("[INFO] LED Status: %s\n",
+           ledPtr->getState() ? "ON" : "OFF");
 }
 
 void CommandParser::handleUnknownCommand(const char *command)
 {
-    serialPtr->printf("[ERROR] Unknown command: '%s'\n", command);
-    serialPtr->println("[INFO] Type 'help' for available commands");
+    printf("[ERROR] Unknown command: '%s'\n", command);
+    printf("[INFO] Type 'help' for available commands\n");
 }

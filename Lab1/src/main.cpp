@@ -1,13 +1,5 @@
-//=============================================================================
-// main.cpp - Main Application Entry Point
-// LED Control System via Serial Interface
-//
-// Author: SI Lab Student
-// Date: 12 February 2026
-// Platform: Arduino Mega 2560 (configurable via platformio.ini)
-//=============================================================================
-
 #include <Arduino.h>
+#include <stdio.h>
 #include "modules/Led/Led.h"
 #include "modules/Serial/SerialComm.h"
 #include "modules/CommandParser/CommandParser.h"
@@ -29,9 +21,9 @@
 // Global Objects
 //=============================================================================
 
-Led statusLed(LED_PIN, true);              // LED controller
-SerialComm serial(SERIAL_BAUD);            // Serial communication
-CommandParser parser(&statusLed, &serial); // Command parser
+Led statusLed(LED_PIN, true);     // LED controller
+SerialComm serial(SERIAL_BAUD);   // Serial communication
+CommandParser parser(&statusLed); // Command parser
 
 //=============================================================================
 // Application Configuration
@@ -58,51 +50,36 @@ const char *APP_PLATFORM =
 
 void setup()
 {
-    // Initialize serial communication
     serial.begin();
-    delay(500); // Short delay for stability
+    delay(500);
 
     // Initialize LED
     statusLed.begin();
 
     // Display welcome message
-    serial.printWelcome(APP_NAME);
-    serial.printf("Platform: %s\n", APP_PLATFORM);
-    serial.printf("LED Pin: %d\n", LED_PIN);
-    serial.printf("Baud Rate: %lu\n", (unsigned long)SERIAL_BAUD);
-    serial.println("");
-    serial.println("Type 'help' for available commands");
-    serial.println("");
+    printf("\n");
+    printf("===========================================\n");
+    printf("%s\n", APP_NAME);
+    printf("===========================================\n");
+    printf("\n");
+    printf("Platform: %s\n", APP_PLATFORM);
+    printf("LED Pin: %d\n", LED_PIN);
+    printf("Baud Rate: %lu\n", (unsigned long)SERIAL_BAUD);
+    printf("\n");
+    printf("Type 'help' for available commands\n");
+    printf("\n");
 
-    // Visual feedback - blink LED on startup
     statusLed.blink(3, 150);
-
-    // Show prompt
-    serial.printPrompt("> ");
 }
-
-//=============================================================================
-// Main Loop Function
-//=============================================================================
 
 void loop()
 {
-    // Update serial communication (read incoming data)
-    serial.update();
+    char command[64];
+    printf("> ");
+    fflush(stdout);
 
-    // Check if a complete command has been received
-    if (serial.isCommandReady())
+    if (scanf(" %63[^\n]", command) == 1)
     {
-        // Get the command
-        const char *command = serial.getCommand();
-
-        // Parse and execute the command
         parser.parseCommand(command);
-
-        // Clear command buffer
-        serial.clearCommand();
-
-        // Display prompt for next command
-        serial.printPrompt("> ");
     }
 }

@@ -6,7 +6,6 @@
 #include "SerialComm.h"
 #include <Arduino.h>
 #include <stdio.h>
-#include <stdarg.h>
 #include <string.h>
 
 //-----------------------------------------------------------------------------
@@ -23,7 +22,14 @@ static int uart_getchar(FILE *stream)
 {
     while (!Serial.available())
         ;
-    return Serial.read();
+    int c = Serial.read();
+    if (c == '\r')
+        c = '\n'; // Normalize CR to LF for scanf
+    if (c == '\n')
+        Serial.print("\r\n"); // Echo proper line ending
+    else
+        Serial.write(c); // Echo regular character
+    return c;
 }
 
 static FILE uart_stream;
@@ -55,24 +61,6 @@ void SerialComm::begin()
     clearCommand();
 }
 
-void SerialComm::print(const char *text)
-{
-    printf("%s", text);
-}
-
-void SerialComm::println(const char *text)
-{
-    printf("%s\n", text);
-}
-
-void SerialComm::printf(const char *format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    ::vprintf(format, args);
-    va_end(args);
-}
-
 bool SerialComm::available()
 {
     return Serial.available() > 0;
@@ -83,11 +71,13 @@ void SerialComm::update()
     if (commandReady)
         return;
 
-    // Read a complete line using scanf (blocks until newline is entered).
-    // The leading space skips any residual whitespace/newline from a prior read.
+    if (!Serial.available())
+        return;
+
+    // Use scanf to read a complete command line from stdin (STDIO)
+    // Leading space skips any leftover whitespace/newlines from previous input
     if (scanf(" %63[^\n]", commandBuffer) == 1)
     {
-        scanf("%*c"); // Consume the trailing newline
         commandReady = true;
     }
 }
@@ -107,19 +97,4 @@ void SerialComm::clearCommand()
     bufferIndex = 0;
     commandBuffer[0] = '\0';
     commandReady = false;
-}
-
-void SerialComm::printWelcome(const char *message)
-{
-    println("");
-    println("===========================================");
-    println(message);
-    println("===========================================");
-    println("");
-}
-
-void SerialComm::printPrompt(const char *prompt)
-{
-    printf("%s", prompt);
-    fflush(stdout); // Flush so the prompt appears before scanf blocks
 }
