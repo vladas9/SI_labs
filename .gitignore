@@ -1,0 +1,7 @@
+**/report/
+.venv/
+.config/
+.claude/
+**/.DS_Store
+**/README.md
+**/.pio/

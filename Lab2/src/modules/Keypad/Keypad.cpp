@@ -1,8 +1,3 @@
-//=============================================================================
-// Keypad.cpp - 4x4 Matrix Keypad Module Implementation
-// Reusable keypad scanning functionality using STDIO (scanf-style)
-//=============================================================================
-
 #include "Keypad.h"
 
 // Standard 4x4 keypad layout

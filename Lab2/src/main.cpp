@@ -1,12 +1,3 @@
-//=============================================================================
-// main.cpp - Main Application Entry Point
-// Keypad Code Verification System with LCD Display
-//
-// Author: SI Lab Student
-// Date: 20 February 2026
-// Platform: Arduino Mega 2560 (configurable via platformio.ini)
-//=============================================================================
-
 #include <Arduino.h>
 #include <stdio.h>
 #include "modules/Led/Led.h"
@@ -15,9 +6,6 @@
 #include "modules/Serial/SerialComm.h"
 #include "modules/CodeValidator/CodeValidator.h"
 
-//=============================================================================
-// Configuration from build flags (platformio.ini)
-//=============================================================================
 
 // Serial baud rate
 #ifndef SERIAL_BAUD
@@ -86,17 +74,11 @@
 #define CODE_LENGTH 4
 #endif
 
-//=============================================================================
-// Valid access codes (configurable)
-//=============================================================================
 
 static const char *VALID_CODE_1 = "1234";
 static const char *VALID_CODE_2 = "5678";
 static const char *VALID_CODE_3 = "0000";
 
-//=============================================================================
-// Global Objects
-//=============================================================================
 
 // Serial communication (STDIO redirection)
 SerialComm serial(SERIAL_BAUD);
@@ -114,15 +96,10 @@ static const uint8_t rowPins[KEYPAD_ROWS] = {
 static const uint8_t colPins[KEYPAD_COLS] = {
     KEYPAD_COL1, KEYPAD_COL2, KEYPAD_COL3, KEYPAD_COL4};
 
-// Keypad scanner
 Keypad keypad(rowPins, colPins);
 
-// Code validator
 CodeValidator validator(&greenLed, &redLed, &lcd, CODE_LENGTH);
 
-//=============================================================================
-// Application Configuration
-//=============================================================================
 
 static const char *APP_NAME = "Code Lock System v1.0";
 static const char *APP_PLATFORM =
@@ -137,36 +114,25 @@ static const char *APP_PLATFORM =
 #endif
     ;
 
-//=============================================================================
-// Setup Function
-//=============================================================================
-
 void setup()
 {
-    // Initialize serial communication (debug terminal only)
     serial.begin();
     delay(500);
 
-    // Initialize LEDs
     greenLed.begin();
     redLed.begin();
 
-    // Initialize LCD
     lcd.begin();
 
-    // Direct LCD test — verify I2C works before STDIO setup
     lcd.printAt(0, 0, "LCD Init OK");
     delay(500);
     lcd.clear();
 
-    // Initialize keypad
     keypad.begin();
 
-    // Register STDIO streams: printf() -> LCD, scanf() -> Keypad
     lcd.registerAsStdout();
     keypad.registerAsStdin();
 
-    // Add valid codes
     validator.addValidCode(VALID_CODE_1);
     validator.addValidCode(VALID_CODE_2);
     validator.addValidCode(VALID_CODE_3);
@@ -188,36 +154,25 @@ void setup()
     SerialComm::log("  - Press '*' to clear entry");
     SerialComm::log("");
 
-    // Display welcome on LCD via printf (stdout -> LCD)
     printf("\fCode Lock");
     printf("\nSystem v1.0");
     delay(2000);
 
-    // Visual feedback - blink both LEDs on startup
     greenLed.blink(2, 150);
     redLed.blink(2, 150);
 
-    // Show initial entry screen
     validator.updateDisplay();
 
     SerialComm::log("[READY] System initialized. Waiting for code entry...");
 }
 
-//=============================================================================
-// Main Loop Function
-//=============================================================================
-
 void loop()
 {
-    // Read key from keypad using scanf (stdin -> Keypad)
-    // scanf blocks until a key is pressed
     char key;
     scanf("%c", &key);
 
-    // Feed key to code validator
     ValidationResult result = validator.processKey(key);
 
-    // Log result to serial terminal (debug output)
     switch (result)
     {
     case CODE_VALID:
@@ -227,7 +182,6 @@ void loop()
         SerialComm::log("[RESULT] Access DENIED");
         break;
     case CODE_INCOMPLETE:
-        // Still entering code, no action needed
         break;
     }
 }

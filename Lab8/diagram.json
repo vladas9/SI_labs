@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "author": "vladas9",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 150,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 0,
+      "left": -370,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_indicator",
+      "top": 350,
+      "left": 370,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 352,
+      "left": 280,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 300,
+      "left": -280,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joystick",
+      "top": 500,
+      "left": -250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 500,
+      "left": 250,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["lcd:VCC", "esp:3V3",   "red",   ["h20", "v-80", "h-60"]],
+    ["lcd:GND", "esp:GND.1", "black", ["h30", "v-60", "h-50"]],
+    ["lcd:SDA", "esp:D21",   "green", ["h40", "v180", "h-40"]],
+    ["lcd:SCL", "esp:D22",   "blue",  ["h50", "v200", "h-50"]],
+
+    ["r_led:2",         "led_indicator:A", "red",   []],
+    ["r_led:1",         "esp:D26",         "red",   ["v-140"]],
+    ["led_indicator:C", "esp:GND.2",       "black", ["v30", "h-380"]],
+
+    ["relay:IN",  "esp:D23",   "green", ["v-80",  "h200"]],
+    ["relay:VCC", "esp:3V3",   "red",   ["v-100", "h220"]],
+    ["relay:GND", "esp:GND.2", "black", ["v20",   "h180"]],
+
+    ["joystick:VCC",  "esp:3V3",   "red",    ["v-250", "h180"]],
+    ["joystick:GND",  "esp:GND.2", "black",  ["v-20",  "h350"]],
+    ["joystick:XOUT", "esp:D34",   "orange", ["v-350", "h310"]],
+    ["joystick:YOUT", "esp:D35",   "yellow", ["v-360", "h300"]],
+    ["joystick:SEL",  "esp:D25",   "purple", ["v-300", "h330"]],
+
+    ["servo:PWM", "esp:D19",  "orange", ["v-280", "h-280"]],
+    ["servo:V+",  "esp:VIN",  "red",    ["v-300", "h-300"]],
+    ["servo:GND", "esp:GND.2","black",  ["v-270", "h-250"]]
+  ]
+}

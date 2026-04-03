@@ -4,30 +4,19 @@
 #include "modules/Serial/SerialComm.h"
 #include "modules/CommandParser/CommandParser.h"
 
-//=============================================================================
-// Configuration
-//=============================================================================
-
-// Get pin configuration from build flags (platformio.ini)
 #ifndef LED_PIN
-#define LED_PIN 13 // Default to built-in LED
+#define LED_PIN 13 
 #endif
 
 #ifndef SERIAL_BAUD
-#define SERIAL_BAUD 9600 // Default baud rate
+#define SERIAL_BAUD 9600 
 #endif
 
-//=============================================================================
-// Global Objects
-//=============================================================================
 
 Led statusLed(LED_PIN, true);     // LED controller
 SerialComm serial(SERIAL_BAUD);   // Serial communication
 CommandParser parser(&statusLed); // Command parser
 
-//=============================================================================
-// Application Configuration
-//=============================================================================
 
 const char *APP_NAME = "LED Control System v1.0";
 const char *APP_PLATFORM =
@@ -44,9 +33,6 @@ const char *APP_PLATFORM =
 #endif
     ;
 
-//=============================================================================
-// Setup Function
-//=============================================================================
 
 void setup()
 {

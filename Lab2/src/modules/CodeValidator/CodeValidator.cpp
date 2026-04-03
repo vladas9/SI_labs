@@ -1,8 +1,3 @@
-//=============================================================================
-// CodeValidator.cpp - Code Validation Module Implementation
-// Validates codes entered via keypad against stored valid codes
-//=============================================================================
-
 #include "CodeValidator.h"
 #include "../Led/Led.h"
 #include "../Lcd/Lcd.h"
